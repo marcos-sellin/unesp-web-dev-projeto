@@ -97,6 +97,86 @@ h2 {
   transition: background-color 0.2s ease;
 }
 
+.vitrine-servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: clamp(14px, 3vw, 24px);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(14px, 3vw, 20px) clamp(14px, 4vw, 30px) clamp(30px, 5vw, 45px);
+}
+
+.card {
+  background-color: #fff2ec;
+  border: 2px solid #2a7282;
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(42, 114, 130, 0.12);
+}
+
+.card canvas {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #d8e6e9;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  color: #2a7282;
+  font-size: 1.1rem;
+  line-height: normal;
+  text-align: center;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: normal;
+}
+
+.card .preco {
+  margin: 0 0 15px;
+  padding: 0;
+  color: #004e5d;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.card button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2a7282;
+  color: #fff2ec;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.card .agendamento {
+  margin: 0;
+  color: #2a7282;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
 .seta:hover {
   background-color: #004e5d;
 }
@@ -109,6 +189,15 @@ h2 {
 .direita {
   right: 0;
   border-radius: 4px 0 0 4px;
+}
+
+.card button:focus-visible {
+  outline: 2px solid #004e5d;
+  outline-offset: 2px;
+}
+
+.card button.adicionado {
+  background-color: #3c8f5a;
 }
 
 @media (max-width: 600px) {
@@ -136,5 +225,11 @@ h2 {
   .seta {
     font-size: 16px;
     padding: 8px 10px;
+  }
+}
+
+@media (hover: hover) {
+  .card button:hover {
+    background-color: #004e5d;
   }
 }
