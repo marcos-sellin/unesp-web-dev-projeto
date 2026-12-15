@@ -1,43 +1,39 @@
-// ===================== Configuração =====================
 const CHAVE_STORAGE = 'carrinhoSandrinhos';
 const QUANTIDADE_MAXIMA = 99;
-const PAGINA_COMPRA = '/web/pages/vendas.html';  // troque se criar um checkout.html
-const EXIGIR_LOGIN = true;                      // mude para true quando o login estiver integrado
+const PAGINA_COMPRA = '/web/pages/vendas.html';
+const EXIGIR_LOGIN = true;
 
-// Catálogo único: os cards da vitrine são gerados a partir daqui.
-// Preços em CENTAVOS para evitar problemas de ponto flutuante.
 const catalogoProdutos = [
   {
     id: 1,
     nome: 'Ração Golden Cães Adultos 15kg',
     descricao: 'Sabor Frango e Arroz - Porte Médio e Grande',
-    precoCentavos: 15990,
+    precoCentavos: 15999,
     imagem: '/web/assets/racao.png'
   },
   {
     id: 2,
     nome: 'Arranhador Torre com Bolinha',
     descricao: 'Pelúcia macia e sisal natural para gatos',
-    precoCentavos: 9450,
+    precoCentavos: 9499,
     imagem: '/web/assets/arranhador.png'
   },
   {
     id: 3,
     nome: 'Shampoo Neutro Pet 500ml',
     descricao: 'Brilho e maciez para cães e gatos',
-    precoCentavos: 3200,
+    precoCentavos: 3499,
     imagem: '/web/assets/shampoo.png'
   },
   {
     id: 4,
     nome: 'Caminha Pet Nuvem M',
     descricao: 'Fundo impermeável e enchimento antialérgico',
-    precoCentavos: 11900,
+    precoCentavos: 11999,
     imagem: '/web/assets/caminha.png'
   }
 ];
 
-// ===================== Utilitários =====================
 const formatadorMoeda = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL'
@@ -51,9 +47,6 @@ function buscarProduto(id) {
   return catalogoProdutos.find(p => p.id === id);
 }
 
-// ===================== Estado =====================
-// O carrinho guarda apenas { id, quantidade }.
-// Nome, preço e imagem vêm sempre do catálogo.
 function carregarCarrinho() {
   try {
     const dados = JSON.parse(localStorage.getItem(CHAVE_STORAGE));
@@ -78,7 +71,6 @@ function salvarCarrinho() {
   }
 }
 
-// ===================== Ações =====================
 function adicionarAoCarrinho(id) {
   if (!buscarProduto(id)) return;
 
@@ -126,12 +118,10 @@ function irParaCompra() {
   window.location.href = PAGINA_COMPRA;
 }
 
-// Adapte esta função ao que o seu auth.js salva ao fazer login.
 function usuarioLogado() {
   return Boolean(localStorage.getItem('usuarioLogado'));
 }
 
-// ===================== Drawer (abrir/fechar) =====================
 function abrirCarrinho() {
   const modal = document.getElementById('modal-carrinho');
   document.body.classList.add('drawer-aberto');
@@ -148,8 +138,6 @@ function fecharCarrinho() {
   }
 }
 
-// Se a página não tiver o drawer no HTML, ele é criado aqui.
-// Assim o script funciona em qualquer página (index, produtos, login...).
 function garantirDrawer() {
   if (document.getElementById('modal-carrinho')) return;
 
@@ -175,15 +163,13 @@ function garantirDrawer() {
   `);
 }
 
-// ===================== Renderização =====================
 function atualizarContador() {
   const contador = document.getElementById('contador-carrinho');
-  if (!contador) return; // o header pode ainda não ter sido carregado
+  if (!contador) return;
 
   contador.textContent = carrinho.reduce((soma, i) => soma + i.quantidade, 0);
 }
 
-// Gera os cards da vitrine a partir do catálogo (só onde existir #produtosLoc)
 function renderizarVitrine() {
   const vitrine = document.getElementById('produtosLoc');
   if (!vitrine) return;
@@ -199,7 +185,6 @@ function renderizarVitrine() {
   `).join('');
 }
 
-// Atualiza os botões de cada card (Adicionar / - quantidade + / Remover)
 function renderizarBotoesCards() {
   catalogoProdutos.forEach(produto => {
     const container = document.getElementById(`controles-card-${produto.id}`);
@@ -277,11 +262,7 @@ function salvarEAtualizar() {
   atualizarTudo();
 }
 
-// ===================== Eventos (delegação) =====================
-// Um único listener no document funciona mesmo para elementos
-// que entram na página depois (header carregado via include.js).
 document.addEventListener('click', (evento) => {
-  // Botões com data-acao (cards e drawer)
   const botao = evento.target.closest('[data-acao]');
   if (botao) {
     const id = Number(botao.dataset.id);
@@ -294,37 +275,31 @@ document.addEventListener('click', (evento) => {
     return;
   }
 
-  // Botão "Vendas" no header
   if (evento.target.closest('#btn-abrir-carrinho')) {
     evento.preventDefault();
     abrirCarrinho();
     return;
   }
 
-  // Botão X
   if (evento.target.closest('#btn-fechar-carrinho')) {
     fecharCarrinho();
     return;
   }
 
-  // Clique na área escura fora do painel
   if (evento.target.id === 'modal-carrinho') {
     fecharCarrinho();
     return;
   }
 
-  // Botão "Ir para a Compra"
   if (evento.target.closest('#btn-checkout')) {
     irParaCompra();
   }
 });
 
-// Fecha com a tecla Esc
 document.addEventListener('keydown', (evento) => {
   if (evento.key === 'Escape') fecharCarrinho();
 });
 
-// Sincroniza o carrinho entre abas abertas
 window.addEventListener('storage', (evento) => {
   if (evento.key === CHAVE_STORAGE) {
     carrinho = carregarCarrinho();
@@ -332,10 +307,8 @@ window.addEventListener('storage', (evento) => {
   }
 });
 
-// Disparado pelo include.js quando header e footer terminam de carregar
 document.addEventListener('includes:carregados', atualizarContador);
 
-// ===================== Inicialização =====================
 function iniciar() {
   garantirDrawer();
   renderizarVitrine();
@@ -348,13 +321,11 @@ if (document.readyState === 'loading') {
   iniciar();
 }
 
-// ===================== Logout =====================
 function logout() {
   localStorage.removeItem('usuarioLogado');
   window.location.href = '/web/pages/login.html';
 }
 
-// Mostra "Sair" só quando há alguém logado
 function atualizarBotaoLogout() {
   const logado = usuarioLogado();
   const botao = document.getElementById('btn-logout');
@@ -368,13 +339,11 @@ document.addEventListener('click', (evento) => {
   if (evento.target.closest('#btn-logout')) logout();
 });
 
-// Header carregado depois, e login/logout em outras abas
 document.addEventListener('includes:carregados', atualizarBotaoLogout);
 window.addEventListener('storage', (evento) => {
   if (evento.key === 'usuarioLogado') atualizarBotaoLogout();
 });
 
-// Espera o header ser inserido, mesmo que o evento já tenha passado
 function esperarHeader() {
   if (document.getElementById('btn-logout')) {
     atualizarBotaoLogout();
@@ -384,7 +353,7 @@ function esperarHeader() {
 
   const observador = new MutationObserver(() => {
     if (document.getElementById('btn-logout')) {
-      observador.disconnect(); // para de observar assim que achar
+      observador.disconnect();
       atualizarBotaoLogout();
       atualizarContador();
     }

@@ -1,5 +1,3 @@
-/* Formatação Geral */
-
 footer {
   background-color: #2a7282;
   color: #fff2ec;
@@ -19,8 +17,6 @@ footer h2 {
   align-items: center;
 }
 
-/* Botão Whatsapp */
-
 .phoneBtn {
   display: flex;
   justify-content: flex-end;
@@ -35,8 +31,6 @@ footer h2 {
   max-width: 100%;
   height: auto;
 }
-
-/* Informações de Contato */
 
 .infoContato {
   display: flex;

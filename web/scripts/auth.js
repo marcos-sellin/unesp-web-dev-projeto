@@ -7,7 +7,6 @@ if (form) {
     const email = document.getElementById('email').value.trim();
     const senha = document.getElementById('senha').value;
 
-    // Descobre em qual página o usuário está
     const isCadastro = window.location.pathname.includes('cadastro');
 
     if (isCadastro) {
@@ -49,7 +48,7 @@ function handleLogin(email, senha) {
   if (usuarioValido) {
     localStorage.setItem('usuarioLogado', JSON.stringify(usuarioValido));
     alert('Login realizado com sucesso!');
-    window.location.href = '/web/index.html'; // Ajuste aqui se sua home tiver outro nome/caminho
+    window.location.href = '/web/index.html';
   } else {
     alert('E-mail ou senha incorretos.');
   }

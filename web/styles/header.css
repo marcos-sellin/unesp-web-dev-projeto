@@ -1,4 +1,12 @@
-/* Formatação Geral */
+#headerPlaceholder {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+html {
+  scroll-padding-top: 110px;
+}
 
 header {
   background-color: #fff2ec;
@@ -9,8 +17,6 @@ header {
   flex-wrap: wrap;
   border-bottom: solid #2a7282 2px;
 }
-
-/* Logo do Site */
 
 .logoSite {
   display: flex;
@@ -27,8 +33,6 @@ header {
   height: auto;
   padding: 5px 0 0 5px;
 }
-
-/* Links de Navegação */
 
 header nav {
   display: flex;
